@@ -1,9 +1,9 @@
 # ===== 大文件：不上传 GitHub，按 README 自行下载 =====
 # 基座模型 Qwen2.5-7B-Instruct（~14GB，含 *.safetensors 分片）
-models/
+lawllm-finetune/models/
 
 # DISC-Law-SFT 数据集（553MB，单文件最大 346MB，超 GitHub 限制）
-data/
+lawllm-finetune/data/DISC-Law-SFT/*.jsonl
 
 # 训练产出目录（重训时生成）
 output/
