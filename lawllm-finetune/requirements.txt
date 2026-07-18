@@ -1,0 +1,23 @@
+# LawLLM 三个模型运行/训练依赖
+# 环境: Python 3.10, CUDA 12.4, NVIDIA RTX 4090 (24GB)
+# 安装: pip install -r requirements.txt
+#   PyTorch 需指定 CUDA 12.4 源:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+
+# ==== 核心（推理必需）====
+torch==2.6.0              # CUDA 12.4 版本，见上方说明
+transformers==5.13.1      # 加载 Qwen2.5 + 对话模板
+peft==0.19.1              # 加载 LoRA adapter
+tokenizers>=0.22.0
+safetensors>=0.4.3
+accelerate>=1.4.0         # device_map="auto" 多设备分配
+sentencepiece>=0.2.0
+pillow>=10.0.0            # transformers 图像工具依赖，需较新版本
+
+# ==== 训练额外需要（仅重新训练时）====
+datasets>=4.0.0           # 加载 jsonl 数据集
+tensorboard>=2.20.0       # 训练 loss 可视化
+
+# ==== 说明 ====
+# 本项目为标准 FP16 LoRA，不使用 bitsandbytes（QLoRA量化）。
+# 若需 QLoRA，需系统安装 python3-dev 后再装 bitsandbytes。

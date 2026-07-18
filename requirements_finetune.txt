@@ -1,0 +1,46 @@
+# DISC-LawLLM 微调环境依赖
+# 适配: RTX 4090 24GB / CUDA 12.4 / Python 3.10
+#
+# ⚠️ 早期宽松依赖清单，已被 lawllm-finetune/requirements.txt（锁定版本）取代。
+#    注意：本文件仍列出 bitsandbytes/trl/wandb，但项目最终已卸载 bitsandbytes
+#    （无 python3-dev 导致 triton 编译失败，无法用 QLoRA）。
+#    安装请改用：lawllm-finetune/requirements.txt
+
+# PyTorch (CUDA 12.4)
+torch>=2.3.0
+torchvision>=0.18.0
+torchaudio>=2.3.0
+
+# Transformers 生态
+transformers>=4.40.0
+accelerate>=0.30.0
+peft>=0.11.0
+trl>=0.8.0
+
+# 数据处理
+datasets>=2.18.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# 分词器
+sentencepiece>=0.2.0
+protobuf>=3.20.0
+tiktoken>=0.6.0
+
+# 量化训练 (QLoRA)
+bitsandbytes>=0.43.0
+scipy>=1.11.0
+
+# 评估和监控
+scikit-learn>=1.3.0
+rouge-chinese>=1.0.3
+jieba>=0.42.1
+
+# 可视化和日志
+tensorboard>=2.13.0
+wandb>=0.15.0
+
+# 其他工具
+tqdm>=4.65.0
+colorama>=0.4.6
+fire>=0.5.0

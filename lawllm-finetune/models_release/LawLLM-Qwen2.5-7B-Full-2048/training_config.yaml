@@ -1,0 +1,50 @@
+# LawLLM-Qwen2.5-7B-Full-2048 训练配置
+# 数据：DISC-Law-SFT 全部4文件 (285,781条), seq_len=2048
+
+model:
+  base_model: Qwen/Qwen2.5-7B-Instruct
+  base_model_local: ./models/qwen2.5-7b-instruct/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master
+  trust_remote_code: true
+
+data:
+  files:
+    - DISC-Law-SFT-Pair.jsonl               # 166,758 文书摘要/要素抽取/判决预测等
+    - DISC-Law-SFT-Pair-QA-released.jsonl   # 79,692  法律问答
+    - DISC-Law-SFT-Triplet-QA-released.jsonl # 23,331 检索增强问答
+    - DISC-Law-SFT-Triplet-released.jsonl   # 16,000  检索增强判决预测
+  total_samples: 285781
+  max_seq_length: 2048                       # 覆盖 ~99% 样本（长文本最优）
+  system_prompt: "你是LawLLM，一个由复旦大学DISC实验室创造的法律助手。"
+  note: "Triplet 数据的 reference(检索法条) 拼接到 input 作为参考知识"
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+  trainable_params: 20185088       # 0.26% of 7.6B
+
+training:
+  num_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16   # 有效 batch = 16
+  learning_rate: 5.0e-5
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  optim: adamw_torch
+  fp16: true
+  gradient_checkpointing: true
+  total_steps: 17862
+
+environment:
+  PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+  gpu: NVIDIA RTX 4090 (24GB)
+  peak_vram: 20.1GB (81.8%)
+  preflight_check: "启动前用满长度样本模拟前向+反向，验证显存(峰值79.3%)"
+
+results:
+  loss_start: 1.2073
+  loss_final: 0.6721
+  loss_drop: 44.3%
+  train_time_hours: 24

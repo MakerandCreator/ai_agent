@@ -1,0 +1,45 @@
+# LawLLM-Qwen2.5-7B-QA 训练配置
+# 数据：DISC-Law-SFT-Pair-QA (法律问答, 79,692条)
+
+model:
+  base_model: Qwen/Qwen2.5-7B-Instruct
+  base_model_local: ./models/qwen2.5-7b-instruct/models/Qwen--Qwen2.5-7B-Instruct/snapshots/master
+  trust_remote_code: true
+
+data:
+  files:
+    - DISC-Law-SFT-Pair-QA-released.jsonl   # 79,692 条法律问答
+  total_samples: 79692
+  max_seq_length: 1536
+  system_prompt: "你是LawLLM，一个由复旦大学DISC实验室创造的法律助手。"
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: none
+  trainable_params: 20185088       # 0.26% of 7.6B
+
+training:
+  num_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16   # 有效 batch = 16
+  learning_rate: 5.0e-5
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  optim: adamw_torch
+  fp16: true
+  gradient_checkpointing: true
+  total_steps: 4981
+
+environment:
+  PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+  gpu: NVIDIA RTX 4090 (24GB)
+  peak_vram: 18.9GB (77.5%)
+
+results:
+  loss_start: 1.4759
+  loss_final: 1.1166
+  loss_drop: 24.3%
+  train_time_hours: 4.8

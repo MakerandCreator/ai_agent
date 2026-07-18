@@ -1,0 +1,32 @@
+# ===== 大文件：不上传 GitHub，按 README 自行下载 =====
+# 基座模型 Qwen2.5-7B-Instruct（~14GB，含 *.safetensors 分片）
+models/
+
+# DISC-Law-SFT 数据集（553MB，单文件最大 346MB，超 GitHub 限制）
+data/
+
+# 训练产出目录（重训时生成）
+output/
+lawllm-finetune/output/
+
+# ===== 敏感信息：绝不提交 =====
+key
+*.key
+*.pem
+.env
+*token*
+*secret*
+
+# ===== 临时/缓存文件 =====
+*.swp
+*.swo
+*~
+.cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# ===== 训练日志/可视化 =====
+*.log
+runs/
+wandb/
